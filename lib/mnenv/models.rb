@@ -9,4 +9,5 @@ module Mnenv
   autoload :SnapVersion, 'mnenv/models/snap_version'
   autoload :HomebrewVersion, 'mnenv/models/homebrew_version'
   autoload :ChocolateyVersion, 'mnenv/models/chocolatey_version'
+  autoload :BinaryVersion, 'mnenv/models/binary_version'
 end

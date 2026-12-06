@@ -9,6 +9,8 @@ module Mnenv
   autoload :Homebrew, 'mnenv/homebrew'
 
   class HomebrewCommand < Thor
+    include Mnenv::Commands::VersionList
+
     desc 'list', 'List all Homebrew versions'
     method_option :format, type: :string, aliases: '-f', default: 'text'
     def list
@@ -59,16 +61,6 @@ module Mnenv
       else
         puts "Homebrew version #{version} not found"
         exit 1
-      end
-    end
-
-    private
-
-    def list_versions_text(versions, name)
-      puts "#{name} versions (#{versions.size}):"
-      versions.each do |v|
-        published = v.published_at ? " (#{v.published_at.strftime('%Y-%m-%d')})" : ''
-        puts "  #{v.display_name}#{published}"
       end
     end
   end

@@ -9,6 +9,8 @@ module Mnenv
   autoload :Snap, 'mnenv/snap'
 
   class SnapCommand < Thor
+    include Mnenv::Commands::VersionList
+
     desc 'list', 'List all Snap versions'
     method_option :format, type: :string, aliases: '-f', default: 'text'
     def list
@@ -27,7 +29,7 @@ module Mnenv
 
     desc 'refresh', 'Fetch and add new Snap versions (incremental)'
     def refresh
-      fetcher = Snap::Fetcher.new
+      fetcher = build_fetcher
       existing = fetcher.repository.all.map(&:version)
       remote_versions = fetcher.fetch_all
       new_versions = remote_versions.reject { |v| existing.include?(v.version) }
@@ -35,21 +37,21 @@ module Mnenv
       if new_versions.empty?
         puts 'No new Snap versions found'
       else
-        repo.save_all(new_versions)
+        fetcher.repository.save_all(new_versions)
         puts "Added #{new_versions.size} new Snap versions"
       end
     end
 
     desc 'revamp', 'Re-fetch all Snap versions'
     def revamp
-      fetcher = Snap::Fetcher.new
+      fetcher = build_fetcher
       versions = fetcher.fetch_and_save
       puts "Revamped #{versions.size} Snap versions"
     end
 
     desc 'update VERSION', 'Update a specific Snap version'
     def update(version)
-      fetcher = Snap::Fetcher.new
+      fetcher = build_fetcher
       versions = fetcher.fetch_all
       target = versions.find { |v| v.version == version }
 
@@ -67,12 +69,8 @@ module Mnenv
 
     private
 
-    def list_versions_text(versions, name)
-      puts "#{name} versions (#{versions.size}):"
-      versions.each do |v|
-        published = v.published_at ? " (#{v.published_at.strftime('%Y-%m-%d')})" : ''
-        puts "  #{v.display_name}#{published}"
-      end
+    def build_fetcher
+      Snap::Fetcher.new
     end
   end
 end

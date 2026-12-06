@@ -9,6 +9,8 @@ module Mnenv
   autoload :Gemfile, 'mnenv/gemfile'
 
   class GemfileCommand < Thor
+    include Mnenv::Commands::VersionList
+
     desc 'list', 'List all Gemfile (Ruby) versions'
     method_option :format, type: :string, aliases: '-f', default: 'text'
     def list
@@ -41,16 +43,6 @@ module Mnenv
     def update(version)
       extractor = Gemfile::Extractor.new(mode: :replace, target_version: version)
       extractor.run
-    end
-
-    private
-
-    def list_versions_text(versions, name)
-      puts "#{name} versions (#{versions.size}):"
-      versions.each do |v|
-        published = v.published_at ? " (#{v.published_at.strftime('%Y-%m-%d')})" : ''
-        puts "  #{v.display_name}#{published}"
-      end
     end
   end
 end

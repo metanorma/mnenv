@@ -14,6 +14,7 @@ module Mnenv
   autoload :SnapCommand, 'mnenv/commands/snap_command'
   autoload :HomebrewCommand, 'mnenv/commands/homebrew_command'
   autoload :ChocolateyCommand, 'mnenv/commands/chocolatey_command'
+  autoload :BinaryCommand, 'mnenv/commands/binary_command'
   autoload :InstallCommand, 'mnenv/commands/install_command'
   autoload :VersionCommand, 'mnenv/commands/version_command'
   autoload :UninstallCommand, 'mnenv/commands/uninstall_command'
@@ -37,6 +38,11 @@ module Mnenv
       attr_accessor :data_dir
 
       attr_writer :verbose
+
+      # An unknown command or a failed task is a failure of the process
+      def exit_on_failure?
+        true
+      end
     end
 
     def initialize(*args)
@@ -57,6 +63,9 @@ module Mnenv
 
     desc 'chocolatey SUBCOMMAND', 'Manage Chocolatey versions'
     subcommand 'chocolatey', ChocolateyCommand
+
+    desc 'binary SUBCOMMAND', 'Manage Binary (packed-metanorma) versions'
+    subcommand 'binary', BinaryCommand
 
     # Interactive installation commands
     desc 'install [VERSION]', 'Install a Metanorma version'
