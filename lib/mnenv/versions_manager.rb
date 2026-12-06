@@ -67,7 +67,7 @@ module Mnenv
 
       g = Git.open(versions_path)
       g.fetch
-      g.reset_hard('origin/main')
+      g.reset('origin/main', hard: true)
       touch_update_marker
     rescue Git::GitExecuteError => e
       warn "Warning: Failed to update versions repository: #{e.message}"
