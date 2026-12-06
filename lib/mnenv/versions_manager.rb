@@ -55,7 +55,7 @@ module Mnenv
     # Clone the versions repository using the git gem
     def clone_repo
       FileUtils.mkdir_p(mnenv_dir)
-      Git.clone(VERSIONS_REPO, VERSIONS_DIR, path: mnenv_dir, depth: 1)
+      Git.clone(VERSIONS_REPO, VERSIONS_DIR, chdir: mnenv_dir, depth: 1)
       touch_update_marker
     rescue Git::GitExecuteError => e
       raise "Failed to clone versions repository: #{e.message}"
@@ -67,7 +67,7 @@ module Mnenv
 
       g = Git.open(versions_path)
       g.fetch
-      g.reset_hard('origin/main')
+      g.reset('origin/main', hard: true)
       touch_update_marker
     rescue Git::GitExecuteError => e
       warn "Warning: Failed to update versions repository: #{e.message}"

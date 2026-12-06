@@ -83,19 +83,42 @@ RSpec.describe Mnenv::Installers::GemfileInstaller do
   end
 
   describe '#bundle_install' do
-    context 'when gemfiles are present' do
-      it 'runs bundle install with --path and --binstubs' do
-        skip 'Requires actual bundle install - integration test' do
-          # Create gemfiles first
-          FileUtils.mkdir_p(target_dir)
-          File.write(File.join(target_dir, 'Gemfile'), "source 'https://rubygems.org'")
+    let(:bin_dir) { Dir.mktmpdir }
+    let(:record) { File.join(target_dir, 'bundle-invocations.txt') }
+    let(:recording_bundle) { File.join(bin_dir, 'bundle') }
 
-          # This would actually run bundle install
-          # installer.send(:bundle_install)
+    before do
+      File.write(recording_bundle, <<~SH)
+        #!/bin/sh
+        printf '%s\\n' "$*" >> "#{record}"
+      SH
+      FileUtils.chmod(0o755, recording_bundle)
+      ENV['PATH'] = "#{bin_dir}#{File::PATH_SEPARATOR}#{ENV['PATH']}"
+    end
 
-          # expect(File.exist?(File.join(target_dir, 'bin'))).to be true
-        end
+    after do
+      ENV['PATH'] = ENV['PATH'].sub("#{bin_dir}#{File::PATH_SEPARATOR}", '')
+      FileUtils.rm_rf(bin_dir)
+    end
+
+    it 'sets the path in the Bundler configuration of the version, installs, and makes the binstubs' do
+      skip 'the recording executable is a POSIX shell script' if Gem.win_platform?
+
+      # The gemfiles are in place and no shim is written: this example reads
+      # the commands the installer runs
+      installer_class = Class.new(described_class) do
+        private
+
+        def copy_gemfiles = nil
+
+        def regenerate_shims = nil
       end
+
+      installer_class.new(version, source: source, target_dir: target_dir).install
+
+      expect(File.read(record)).to eq(
+        "config set --local path .bundle\ninstall\nbinstubs --all\n"
+      )
     end
   end
 

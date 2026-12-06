@@ -12,7 +12,7 @@ require_relative '../binary_repository'
 module Mnenv
   module Installers
     class BinaryInstaller < Installer
-      PACKED_MN_REPO = 'metanorma/packed-mn'
+      PACKED_MN_REPO = 'metanorma/packed-metanorma'
       RELEASES_URL = "https://api.github.com/repos/#{PACKED_MN_REPO}/releases".freeze
 
       def verify_prerequisites!

@@ -73,7 +73,7 @@ module Mnenv
       FileUtils.mkdir_p(@data_dir)
       output = {
         'metadata' => metadata,
-        'versions' => @versions_cache.values.sort.map(&:to_hash)
+        'versions' => @versions_cache.values.sort.map { |version| version_hash(version) }
       }
       File.write(@versions_file_path, output.to_yaml)
     end
@@ -86,6 +86,9 @@ module Mnenv
         'latest_version' => latest&.version
       }
     end
+
+    # The hash a version is written as
+    def version_hash(version) = version.to_hash
 
     def version_class = raise NotImplementedError
 

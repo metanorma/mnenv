@@ -12,3 +12,8 @@ require_relative 'mnenv/sources'
 require_relative 'mnenv/commands'
 require_relative 'mnenv/installer'
 require_relative 'mnenv/cli'
+
+module Mnenv
+  autoload :Fetcher, 'mnenv/fetcher'
+  autoload :Binary, 'mnenv/binary'
+end

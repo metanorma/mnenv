@@ -1,0 +1,269 @@
+[
+  {
+    "html_url": "https://github.com/metanorma/packed-metanorma/releases/tag/v1.19.1",
+    "tag_name": "v1.19.1",
+    "name": "v1.19.1",
+    "draft": false,
+    "prerelease": false,
+    "created_at": "2026-12-06T03:31:12Z",
+    "published_at": "2026-12-06T06:04:32Z",
+    "assets": [
+      {
+        "name": "metanorma-darwin-arm64.tgz",
+        "content_type": "application/octet-stream",
+        "size": 401178887,
+        "browser_download_url": "https://github.com/metanorma/packed-metanorma/releases/download/v1.19.1/metanorma-darwin-arm64.tgz"
+      },
+      {
+        "name": "metanorma-darwin-arm64.tgz.sha256.txt",
+        "content_type": "text/plain",
+        "size": 65,
+        "browser_download_url": "https://github.com/metanorma/packed-metanorma/releases/download/v1.19.1/metanorma-darwin-arm64.tgz.sha256.txt"
+      },
+      {
+        "name": "metanorma-darwin-x86_64.tgz",
+        "content_type": "application/octet-stream",
+        "size": 398355347,
+        "browser_download_url": "https://github.com/metanorma/packed-metanorma/releases/download/v1.19.1/metanorma-darwin-x86_64.tgz"
+      },
+      {
+        "name": "metanorma-darwin-x86_64.tgz.sha256.txt",
+        "content_type": "text/plain",
+        "size": 65,
+        "browser_download_url": "https://github.com/metanorma/packed-metanorma/releases/download/v1.19.1/metanorma-darwin-x86_64.tgz.sha256.txt"
+      },
+      {
+        "name": "metanorma-linux-arm64.tgz",
+        "content_type": "application/octet-stream",
+        "size": 506322672,
+        "browser_download_url": "https://github.com/metanorma/packed-metanorma/releases/download/v1.19.1/metanorma-linux-arm64.tgz"
+      },
+      {
+        "name": "metanorma-linux-arm64.tgz.sha256.txt",
+        "content_type": "text/plain",
+        "size": 65,
+        "browser_download_url": "https://github.com/metanorma/packed-metanorma/releases/download/v1.19.1/metanorma-linux-arm64.tgz.sha256.txt"
+      },
+      {
+        "name": "metanorma-linux-musl-arm64.tgz",
+        "content_type": "application/octet-stream",
+        "size": 507868812,
+        "browser_download_url": "https://github.com/metanorma/packed-metanorma/releases/download/v1.19.1/metanorma-linux-musl-arm64.tgz"
+      },
+      {
+        "name": "metanorma-linux-musl-arm64.tgz.sha256.txt",
+        "content_type": "text/plain",
+        "size": 65,
+        "browser_download_url": "https://github.com/metanorma/packed-metanorma/releases/download/v1.19.1/metanorma-linux-musl-arm64.tgz.sha256.txt"
+      },
+      {
+        "name": "metanorma-linux-musl-x86_64.tgz",
+        "content_type": "application/octet-stream",
+        "size": 514905811,
+        "browser_download_url": "https://github.com/metanorma/packed-metanorma/releases/download/v1.19.1/metanorma-linux-musl-x86_64.tgz"
+      },
+      {
+        "name": "metanorma-linux-musl-x86_64.tgz.sha256.txt",
+        "content_type": "text/plain",
+        "size": 65,
+        "browser_download_url": "https://github.com/metanorma/packed-metanorma/releases/download/v1.19.1/metanorma-linux-musl-x86_64.tgz.sha256.txt"
+      },
+      {
+        "name": "metanorma-linux-x86_64.tgz",
+        "content_type": "application/octet-stream",
+        "size": 515185465,
+        "browser_download_url": "https://github.com/metanorma/packed-metanorma/releases/download/v1.19.1/metanorma-linux-x86_64.tgz"
+      },
+      {
+        "name": "metanorma-linux-x86_64.tgz.sha256.txt",
+        "content_type": "text/plain",
+        "size": 65,
+        "browser_download_url": "https://github.com/metanorma/packed-metanorma/releases/download/v1.19.1/metanorma-linux-x86_64.tgz.sha256.txt"
+      },
+      {
+        "name": "metanorma-setup-1.19.1-macos-arm64.pkg",
+        "content_type": "application/octet-stream",
+        "size": 29714468,
+        "browser_download_url": "https://github.com/metanorma/packed-metanorma/releases/download/v1.19.1/metanorma-setup-1.19.1-macos-arm64.pkg"
+      },
+      {
+        "name": "metanorma-setup-1.19.1-macos-x86_64.pkg",
+        "content_type": "application/octet-stream",
+        "size": 31733101,
+        "browser_download_url": "https://github.com/metanorma/packed-metanorma/releases/download/v1.19.1/metanorma-setup-1.19.1-macos-x86_64.pkg"
+      },
+      {
+        "name": "metanorma-setup-1.19.1-windows-ucrt64.msi",
+        "content_type": "application/octet-stream",
+        "size": 40235008,
+        "browser_download_url": "https://github.com/metanorma/packed-metanorma/releases/download/v1.19.1/metanorma-setup-1.19.1-windows-ucrt64.msi"
+      },
+      {
+        "name": "metanorma-windows-x86_64.exe",
+        "content_type": "application/x-msdos-program",
+        "size": 616744909,
+        "browser_download_url": "https://github.com/metanorma/packed-metanorma/releases/download/v1.19.1/metanorma-windows-x86_64.exe"
+      },
+      {
+        "name": "metanorma-windows-x86_64.exe.sha256.txt",
+        "content_type": "text/plain",
+        "size": 65,
+        "browser_download_url": "https://github.com/metanorma/packed-metanorma/releases/download/v1.19.1/metanorma-windows-x86_64.exe.sha256.txt"
+      },
+      {
+        "name": "metanorma-windows-x86_64.exe.zip",
+        "content_type": "application/zip",
+        "size": 465491353,
+        "browser_download_url": "https://github.com/metanorma/packed-metanorma/releases/download/v1.19.1/metanorma-windows-x86_64.exe.zip"
+      },
+      {
+        "name": "metanorma-windows-x86_64.exe.zip.sha256.txt",
+        "content_type": "text/plain",
+        "size": 65,
+        "browser_download_url": "https://github.com/metanorma/packed-metanorma/releases/download/v1.19.1/metanorma-windows-x86_64.exe.zip.sha256.txt"
+      }
+    ]
+  },
+  {
+    "html_url": "https://github.com/metanorma/packed-metanorma/releases/tag/v1.19.0",
+    "tag_name": "v1.19.0",
+    "name": "v1.19.0",
+    "draft": false,
+    "prerelease": false,
+    "created_at": "2026-12-05T14:26:58Z",
+    "published_at": "2026-12-05T16:04:30Z",
+    "assets": [
+      {
+        "name": "metanorma-darwin-arm64.tgz",
+        "content_type": "application/octet-stream",
+        "size": 401128212,
+        "browser_download_url": "https://github.com/metanorma/packed-metanorma/releases/download/v1.19.0/metanorma-darwin-arm64.tgz"
+      },
+      {
+        "name": "metanorma-darwin-arm64.tgz.sha256.txt",
+        "content_type": "text/plain",
+        "size": 65,
+        "browser_download_url": "https://github.com/metanorma/packed-metanorma/releases/download/v1.19.0/metanorma-darwin-arm64.tgz.sha256.txt"
+      },
+      {
+        "name": "metanorma-darwin-x86_64.tgz",
+        "content_type": "application/octet-stream",
+        "size": 398310094,
+        "browser_download_url": "https://github.com/metanorma/packed-metanorma/releases/download/v1.19.0/metanorma-darwin-x86_64.tgz"
+      },
+      {
+        "name": "metanorma-darwin-x86_64.tgz.sha256.txt",
+        "content_type": "text/plain",
+        "size": 65,
+        "browser_download_url": "https://github.com/metanorma/packed-metanorma/releases/download/v1.19.0/metanorma-darwin-x86_64.tgz.sha256.txt"
+      },
+      {
+        "name": "metanorma-linux-arm64.tgz",
+        "content_type": "application/octet-stream",
+        "size": 506266323,
+        "browser_download_url": "https://github.com/metanorma/packed-metanorma/releases/download/v1.19.0/metanorma-linux-arm64.tgz"
+      },
+      {
+        "name": "metanorma-linux-arm64.tgz.sha256.txt",
+        "content_type": "text/plain",
+        "size": 65,
+        "browser_download_url": "https://github.com/metanorma/packed-metanorma/releases/download/v1.19.0/metanorma-linux-arm64.tgz.sha256.txt"
+      },
+      {
+        "name": "metanorma-linux-musl-arm64.tgz",
+        "content_type": "application/octet-stream",
+        "size": 507808528,
+        "browser_download_url": "https://github.com/metanorma/packed-metanorma/releases/download/v1.19.0/metanorma-linux-musl-arm64.tgz"
+      },
+      {
+        "name": "metanorma-linux-musl-arm64.tgz.sha256.txt",
+        "content_type": "text/plain",
+        "size": 65,
+        "browser_download_url": "https://github.com/metanorma/packed-metanorma/releases/download/v1.19.0/metanorma-linux-musl-arm64.tgz.sha256.txt"
+      },
+      {
+        "name": "metanorma-linux-musl-x86_64.tgz",
+        "content_type": "application/octet-stream",
+        "size": 514852166,
+        "browser_download_url": "https://github.com/metanorma/packed-metanorma/releases/download/v1.19.0/metanorma-linux-musl-x86_64.tgz"
+      },
+      {
+        "name": "metanorma-linux-musl-x86_64.tgz.sha256.txt",
+        "content_type": "text/plain",
+        "size": 65,
+        "browser_download_url": "https://github.com/metanorma/packed-metanorma/releases/download/v1.19.0/metanorma-linux-musl-x86_64.tgz.sha256.txt"
+      },
+      {
+        "name": "metanorma-linux-x86_64.tgz",
+        "content_type": "application/octet-stream",
+        "size": 515128829,
+        "browser_download_url": "https://github.com/metanorma/packed-metanorma/releases/download/v1.19.0/metanorma-linux-x86_64.tgz"
+      },
+      {
+        "name": "metanorma-linux-x86_64.tgz.sha256.txt",
+        "content_type": "text/plain",
+        "size": 65,
+        "browser_download_url": "https://github.com/metanorma/packed-metanorma/releases/download/v1.19.0/metanorma-linux-x86_64.tgz.sha256.txt"
+      },
+      {
+        "name": "metanorma-setup-1.19.0-macos-arm64.pkg",
+        "content_type": "application/octet-stream",
+        "size": 29714484,
+        "browser_download_url": "https://github.com/metanorma/packed-metanorma/releases/download/v1.19.0/metanorma-setup-1.19.0-macos-arm64.pkg"
+      },
+      {
+        "name": "metanorma-setup-1.19.0-macos-x86_64.pkg",
+        "content_type": "application/octet-stream",
+        "size": 31733081,
+        "browser_download_url": "https://github.com/metanorma/packed-metanorma/releases/download/v1.19.0/metanorma-setup-1.19.0-macos-x86_64.pkg"
+      },
+      {
+        "name": "metanorma-setup-1.19.0-windows-ucrt64.msi",
+        "content_type": "application/octet-stream",
+        "size": 40235008,
+        "browser_download_url": "https://github.com/metanorma/packed-metanorma/releases/download/v1.19.0/metanorma-setup-1.19.0-windows-ucrt64.msi"
+      },
+      {
+        "name": "metanorma-windows-x86_64.exe",
+        "content_type": "application/x-msdos-program",
+        "size": 616718876,
+        "browser_download_url": "https://github.com/metanorma/packed-metanorma/releases/download/v1.19.0/metanorma-windows-x86_64.exe"
+      },
+      {
+        "name": "metanorma-windows-x86_64.exe.sha256.txt",
+        "content_type": "text/plain",
+        "size": 65,
+        "browser_download_url": "https://github.com/metanorma/packed-metanorma/releases/download/v1.19.0/metanorma-windows-x86_64.exe.sha256.txt"
+      },
+      {
+        "name": "metanorma-windows-x86_64.exe.zip",
+        "content_type": "application/zip",
+        "size": 465428150,
+        "browser_download_url": "https://github.com/metanorma/packed-metanorma/releases/download/v1.19.0/metanorma-windows-x86_64.exe.zip"
+      },
+      {
+        "name": "metanorma-windows-x86_64.exe.zip.sha256.txt",
+        "content_type": "text/plain",
+        "size": 65,
+        "browser_download_url": "https://github.com/metanorma/packed-metanorma/releases/download/v1.19.0/metanorma-windows-x86_64.exe.zip.sha256.txt"
+      }
+    ]
+  },
+  {
+    "html_url": "https://github.com/metanorma/packed-metanorma/releases/tag/untagged-d0a2537956c0d60e92c1",
+    "tag_name": "v1.5.3",
+    "name": "v1.5.3",
+    "draft": true,
+    "prerelease": false,
+    "created_at": "2021-11-30T21:36:19Z",
+    "published_at": null,
+    "assets": [
+      {
+        "name": "metanorma-windows-x64.exe",
+        "content_type": "application/octet-stream",
+        "size": 80579030,
+        "browser_download_url": "https://github.com/metanorma/packed-metanorma/releases/download/untagged-d0a2537956c0d60e92c1/metanorma-windows-x64.exe"
+      }
+    ]
+  }
+]
