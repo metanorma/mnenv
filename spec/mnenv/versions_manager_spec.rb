@@ -15,6 +15,7 @@ RSpec.describe Mnenv::VersionsManager do
 
   before do
     git(['init', '--bare', remote])
+    git(['--git-dir', remote, 'symbolic-ref', 'HEAD', 'refs/heads/main'])
     git(['init', '-b', 'main', work])
     git(['config', 'user.email', 'mnenv-spec@example.com'], chdir: work)
     git(['config', 'user.name', 'mnenv spec'], chdir: work)
