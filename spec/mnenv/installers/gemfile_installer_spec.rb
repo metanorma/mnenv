@@ -90,7 +90,7 @@ RSpec.describe Mnenv::Installers::GemfileInstaller do
     before do
       File.write(recording_bundle, <<~SH)
         #!/bin/sh
-        printf '%s|%s\\n' "$*" "$BUNDLE_PATH" >> "#{record}"
+        printf '%s\\n' "$*" >> "#{record}"
       SH
       FileUtils.chmod(0o755, recording_bundle)
       ENV['PATH'] = "#{bin_dir}#{File::PATH_SEPARATOR}#{ENV['PATH']}"
@@ -101,7 +101,7 @@ RSpec.describe Mnenv::Installers::GemfileInstaller do
       FileUtils.rm_rf(bin_dir)
     end
 
-    it 'installs through BUNDLE_PATH and makes the binstubs after, with no flag Bundler 4 removed' do
+    it 'sets the path in the Bundler configuration of the version, installs, and makes the binstubs' do
       skip 'the recording executable is a POSIX shell script' if Gem.win_platform?
 
       # The gemfiles are in place and no shim is written: this example reads
@@ -116,7 +116,9 @@ RSpec.describe Mnenv::Installers::GemfileInstaller do
 
       installer_class.new(version, source: source, target_dir: target_dir).install
 
-      expect(File.read(record)).to eq("install|.bundle\nbinstubs --all|.bundle\n")
+      expect(File.read(record)).to eq(
+        "config set --local path .bundle\ninstall\nbinstubs --all\n"
+      )
     end
   end
 

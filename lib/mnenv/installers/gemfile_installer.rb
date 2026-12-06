@@ -62,17 +62,22 @@ module Mnenv
         FileUtils.cp(gemfile_lock_source, File.join(version_dir, 'Gemfile.lock'))
       end
 
-      # Bundler 4 removed the --path and the --binstubs flags of install: the
-      # path is given as its variable, and the binstubs are made after
+      # Bundler 4 removed the --path and the --binstubs flags of install. The
+      # path is set in the version's own Bundler configuration, which the
+      # binstubs read when they run, and the binstubs are made after
       BUNDLE_PATH = '.bundle'
-      BUNDLE_COMMANDS = [['install'], ['binstubs', '--all']].freeze
+      BUNDLE_COMMANDS = [
+        ['config', 'set', '--local', 'path', BUNDLE_PATH],
+        ['install'],
+        ['binstubs', '--all']
+      ].freeze
 
       def bundle_install
         Dir.chdir(version_dir) do
           # Use system with bundler for proper isolation
           # Don't suppress output to help debug issues
           BUNDLE_COMMANDS.each do |arguments|
-            next if system({ 'BUNDLE_PATH' => BUNDLE_PATH }, 'bundle', *arguments)
+            next if system('bundle', *arguments)
 
             raise InstallationError, "Bundle #{arguments.first} failed for #{version}"
           end
