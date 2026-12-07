@@ -10,7 +10,9 @@ permissions:
   contents: read
 
 env:
-  METANORMA_VERSION: '1.19.0'  # Installed from the gemfile source
+  # Not METANORMA_VERSION: the shim's resolver reads that name as its
+  # highest-priority override, which would defeat `mnenv global` in every step.
+  GEMFILE_VERSION: '1.19.0'  # Installed from the gemfile source
   BINARY_VERSION: '1.19.1'  # Installed from the binary source (packed-metanorma release)
   SAMPLES_REPO: 'metanorma/mn-samples-cc'
   SAMPLES_REF: 'main'
@@ -106,8 +108,8 @@ jobs:
         if: matrix.method == 'gemfile'
         run: |
           cd mnenv
-          mnenv install ${{ env.METANORMA_VERSION }} --source gemfile
-          mnenv global ${{ env.METANORMA_VERSION }} --source gemfile
+          mnenv install ${{ env.GEMFILE_VERSION }} --source gemfile
+          mnenv global ${{ env.GEMFILE_VERSION }} --source gemfile
           mnenv versions
 
       - name: Install Metanorma version (binary method)

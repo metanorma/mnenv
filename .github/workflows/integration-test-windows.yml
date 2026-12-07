@@ -10,7 +10,9 @@ permissions:
   contents: read
 
 env:
-  METANORMA_VERSION: '1.19.0'
+  # Not METANORMA_VERSION: the shim's resolver reads that name as its
+  # highest-priority override, which would defeat `mnenv global` in every step.
+  GEMFILE_VERSION: '1.19.0'
   SAMPLES_REPO: 'metanorma/mn-samples-cc'
   SAMPLES_REF: 'main'
 
@@ -57,8 +59,8 @@ jobs:
       - name: Install Metanorma
         working-directory: mnenv
         run: |
-          mnenv install ${{ env.METANORMA_VERSION }} --source ${{ matrix.method }}
-          mnenv global ${{ env.METANORMA_VERSION }} --source ${{ matrix.method }}
+          mnenv install ${{ env.GEMFILE_VERSION }} --source ${{ matrix.method }}
+          mnenv global ${{ env.GEMFILE_VERSION }} --source ${{ matrix.method }}
           mnenv versions
 
       - name: Add mnenv to PATH
@@ -91,7 +93,7 @@ jobs:
 
           Write-Host ""
           Write-Host "=== Checking specific bin directories ==="
-          $binDir = "$env:USERPROFILE\.mnenv\versions\${{ env.METANORMA_VERSION }}\bin"
+          $binDir = "$env:USERPROFILE\.mnenv\versions\${{ env.GEMFILE_VERSION }}\bin"
           Write-Host "Checking: $binDir"
           if (Test-Path $binDir) {
             Get-ChildItem $binDir | ForEach-Object { Write-Host "  $($_.Name)" }
