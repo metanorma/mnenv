@@ -23,7 +23,7 @@ log_error() {
 }
 
 # Versions to test
-VERSIONS=("1.13.9" "1.14.3")
+VERSIONS=("1.18.11" "1.19.0")
 SOURCE="gemfile"
 
 # Check if we're in the mnenv directory

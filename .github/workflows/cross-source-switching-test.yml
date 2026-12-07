@@ -10,7 +10,7 @@ permissions:
   contents: read
 
 env:
-  TEST_VERSION: '1.14.3'
+  TEST_VERSION: '1.19.0'
 
 jobs:
   cross-source-switching:
@@ -39,8 +39,8 @@ jobs:
       - name: Check binary availability
         id: check_binary
         run: |
-          BINARY_URL="https://github.com/metanorma/packed-mn/releases/download/v${{ env.TEST_VERSION }}/metanorma-linux"
-          if curl -s -f -L -o /dev/null "$BINARY_URL"; then
+          BINARY_URL="https://github.com/metanorma/packed-metanorma/releases/download/v${{ env.TEST_VERSION }}/metanorma-linux-x86_64.tgz"
+          if curl -s -f -L -I -o /dev/null "$BINARY_URL"; then
             echo "available=true" >> $GITHUB_OUTPUT
             echo "Binary is available for version ${{ env.TEST_VERSION }}"
           else

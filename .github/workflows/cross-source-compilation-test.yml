@@ -10,7 +10,7 @@ permissions:
   contents: read
 
 env:
-  TEST_VERSION: '1.14.4'
+  TEST_VERSION: '1.19.0'
   SAMPLES_REPO: 'metanorma/mn-samples-cc'
   SAMPLES_REF: 'main'
 
