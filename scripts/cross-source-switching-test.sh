@@ -29,7 +29,7 @@ log_step() {
 }
 
 # Version to test
-VERSION="${1:-1.14.3}"
+VERSION="${1:-1.19.0}"
 
 # Check if we're in the mnenv directory
 if [ ! -f "mnenv.gemspec" ]; then
@@ -54,10 +54,13 @@ mkdir -p "/tmp/mnenv-cross-test-$VERSION"
 
 # Check binary availability
 log_step "Checking binary availability for version $VERSION"
-BINARY_URL="https://github.com/metanorma/packed-mn/releases/download/v${VERSION}/metanorma-$(uname -s | tr '[:upper:]' '[:lower:]')"
+OS_NAME="$(uname -s | tr '[:upper:]' '[:lower:]')"
+ARCH_NAME="$(uname -m)"
+case "$ARCH_NAME" in aarch64) ARCH_NAME=arm64 ;; esac
+BINARY_URL="https://github.com/metanorma/packed-metanorma/releases/download/v${VERSION}/metanorma-${OS_NAME}-${ARCH_NAME}.tgz"
 BINARY_AVAILABLE=false
 
-if curl -s -f -L -o /dev/null "$BINARY_URL" 2>/dev/null; then
+if curl -s -f -L -I -o /dev/null "$BINARY_URL" 2>/dev/null; then
     BINARY_AVAILABLE=true
     log_info "Binary is available for $VERSION"
 else
@@ -99,7 +102,7 @@ mnenv versions
 if [ "$BINARY_AVAILABLE" = false ]; then
     echo ""
     log_warn "Binary not available - skipping cross-source tests"
-    log_info "Binary tests require packed-mn releases"
+    log_info "Binary tests require packed-metanorma releases"
     exit 0
 fi
 

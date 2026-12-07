@@ -5,7 +5,7 @@
 set -e
 
 # Configuration
-METANORMA_VERSION="${METANORMA_VERSION:-1.14.4}"
+METANORMA_VERSION="${METANORMA_VERSION:-1.19.0}"
 METHOD="${1:-gemfile}"
 SAMPLES_REPO="${SAMPLES_REPO:-metanorma/mn-samples-cc}"
 SAMPLES_DIR="/tmp/mn-samples-cc"

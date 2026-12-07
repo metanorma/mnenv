@@ -10,7 +10,8 @@ permissions:
   contents: read
 
 env:
-  VERSIONS: '1.13.9 1.14.3'
+  OLDER_VERSION: '1.18.11'
+  NEWER_VERSION: '1.19.0'
 
 jobs:
   version-switching-macos:
@@ -38,7 +39,7 @@ jobs:
 
       - name: Install Metanorma versions (gemfile)
         run: |
-          for version in ${{ env.VERSIONS }}; do
+          for version in "$OLDER_VERSION" "$NEWER_VERSION"; do
             echo "Installing Metanorma gemfile version: $version"
             mnenv install "$version" --source gemfile
           done
@@ -52,24 +53,24 @@ jobs:
           echo "=== Testing global version switching ==="
 
           # Set and verify first version
-          mnenv global 1.13.9 --source gemfile
+          mnenv global "$OLDER_VERSION" --source gemfile
           metanorma_version=$(metanorma --version 2>&1 | grep "Metanorma::Cli" | grep -oE '\d+\.\d+\.\d+' || echo "failed")
-          echo "After setting global to 1.13.9: Metanorma::Cli version = $metanorma_version"
-          if [ "$metanorma_version" = "1.13.9" ]; then
-            echo "✓ Global version 1.13.9 verified"
+          echo "After setting global to $OLDER_VERSION: Metanorma::Cli version = $metanorma_version"
+          if [ "$metanorma_version" = "$OLDER_VERSION" ]; then
+            echo "✓ Global version $OLDER_VERSION verified"
           else
-            echo "✗ Expected 1.13.9, got $metanorma_version"
+            echo "✗ Expected $OLDER_VERSION, got $metanorma_version"
             exit 1
           fi
 
           # Switch to second version
-          mnenv global 1.14.3 --source gemfile
+          mnenv global "$NEWER_VERSION" --source gemfile
           metanorma_version=$(metanorma --version 2>&1 | grep "Metanorma::Cli" | grep -oE '\d+\.\d+\.\d+' || echo "failed")
-          echo "After switching global to 1.14.3: Metanorma::Cli version = $metanorma_version"
-          if [ "$metanorma_version" = "1.14.3" ]; then
-            echo "✓ Global version 1.14.3 verified"
+          echo "After switching global to $NEWER_VERSION: Metanorma::Cli version = $metanorma_version"
+          if [ "$metanorma_version" = "$NEWER_VERSION" ]; then
+            echo "✓ Global version $NEWER_VERSION verified"
           else
-            echo "✗ Expected 1.14.3, got $metanorma_version"
+            echo "✗ Expected $NEWER_VERSION, got $metanorma_version"
             exit 1
           fi
 
@@ -82,23 +83,23 @@ jobs:
 
           echo "=== Testing local version override ==="
 
-          # Set global to 1.14.3
-          mnenv global 1.14.3 --source gemfile
+          # Set global to the newer version
+          mnenv global "$NEWER_VERSION" --source gemfile
           global_version=$(metanorma --version 2>&1 | grep "Metanorma::Cli" | grep -oE '\d+\.\d+\.\d+' || echo "failed")
           echo "Global version: $global_version"
 
           # Create test directory and set local version
           mkdir -p /tmp/test-project
           cd /tmp/test-project
-          mnenv local 1.13.9 --source gemfile
+          mnenv local "$OLDER_VERSION" --source gemfile
 
           # Verify local override works
           local_version=$(metanorma --version 2>&1 | grep "Metanorma::Cli" | grep -oE '\d+\.\d+\.\d+' || echo "failed")
           echo "Local version in /tmp/test-project: $local_version"
-          if [ "$local_version" = "1.13.9" ]; then
-            echo "✓ Local version 1.13.9 overrides global 1.14.3"
+          if [ "$local_version" = "$OLDER_VERSION" ]; then
+            echo "✓ Local version $OLDER_VERSION overrides global $NEWER_VERSION"
           else
-            echo "✗ Expected 1.13.9, got $local_version"
+            echo "✗ Expected $OLDER_VERSION, got $local_version"
             exit 1
           fi
 
@@ -106,10 +107,10 @@ jobs:
           cd /tmp
           outside_version=$(metanorma --version 2>&1 | grep "Metanorma::Cli" | grep -oE '\d+\.\d+\.\d+' || echo "failed")
           echo "Version outside /tmp/test-project: $outside_version"
-          if [ "$outside_version" = "1.14.3" ]; then
-            echo "✓ Global version 1.14.3 restored outside project directory"
+          if [ "$outside_version" = "$NEWER_VERSION" ]; then
+            echo "✓ Global version $NEWER_VERSION restored outside project directory"
           else
-            echo "✗ Expected 1.14.3, got $outside_version"
+            echo "✗ Expected $NEWER_VERSION, got $outside_version"
             exit 1
           fi
 
@@ -130,19 +131,19 @@ jobs:
           mkdir -p /tmp/precedence-test/subdir
 
           # Set global version
-          mnenv global 1.13.9 --source gemfile
+          mnenv global "$OLDER_VERSION" --source gemfile
 
           cd /tmp/precedence-test/subdir
           version_from_global=$(metanorma --version 2>&1 | grep "Metanorma::Cli" | grep -oE '\d+\.\d+\.\d+' || echo "failed")
           echo "With only global set: $version_from_global"
 
           # Set local version
-          mnenv local 1.14.3 --source gemfile
+          mnenv local "$NEWER_VERSION" --source gemfile
           version_from_local=$(metanorma --version 2>&1 | grep "Metanorma::Cli" | grep -oE '\d+\.\d+\.\d+' || echo "failed")
           echo "With local override: $version_from_local"
 
           # Set environment variable
-          export METANORMA_VERSION=1.13.9
+          export METANORMA_VERSION="$OLDER_VERSION"
           export METANORMA_SOURCE=gemfile
           version_from_env=$(metanorma --version 2>&1 | grep "Metanorma::Cli" | grep -oE '\d+\.\d+\.\d+' || echo "failed")
           echo "With METANORMA_VERSION set: $version_from_env"

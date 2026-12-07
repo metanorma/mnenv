@@ -10,7 +10,8 @@ permissions:
   contents: read
 
 env:
-  VERSIONS: '1.13.9 1.14.3'
+  OLDER_VERSION: '1.18.11'
+  NEWER_VERSION: '1.19.0'
 
 jobs:
   version-switching-windows:
@@ -42,7 +43,7 @@ jobs:
 
       - name: Install Metanorma versions (gemfile)
         run: |
-          $versions = "$env:VERSIONS".Split()
+          $versions = @($env:OLDER_VERSION, $env:NEWER_VERSION)
           foreach ($version in $versions) {
             Write-Host "Installing Metanorma gemfile version: $version"
             mnenv install $version --source gemfile
@@ -79,7 +80,7 @@ jobs:
 
           Write-Host ""
           Write-Host "=== Checking specific bin directories ==="
-          foreach ($version in "$env:VERSIONS".Split()) {
+          foreach ($version in @($env:OLDER_VERSION, $env:NEWER_VERSION)) {
             $binDir = "$env:USERPROFILE\.mnenv\versions\$version\bin"
             Write-Host "Checking: $binDir"
             if (Test-Path $binDir) {
@@ -96,26 +97,26 @@ jobs:
           Write-Host "=== Testing global version switching ==="
 
           # Set and verify first version
-          mnenv global 1.13.9 --source gemfile
+          mnenv global $env:OLDER_VERSION --source gemfile
           $output = metanorma --version 2>&1
           Write-Host "metanorma --version output: $output"
 
-          if ($output -match "1\.13\.9") {
-            Write-Host "✓ Global version 1.13.9 verified"
+          if ($output -match [regex]::Escape($env:OLDER_VERSION)) {
+            Write-Host "✓ Global version $env:OLDER_VERSION verified"
           } else {
-            Write-Host "✗ Expected 1.13.9"
+            Write-Host "✗ Expected $env:OLDER_VERSION"
             exit 1
           }
 
           # Switch to second version
-          mnenv global 1.14.3 --source gemfile
+          mnenv global $env:NEWER_VERSION --source gemfile
           $output = metanorma --version 2>&1
           Write-Host "metanorma --version output: $output"
 
-          if ($output -match "1\.14\.3") {
-            Write-Host "✓ Global version 1.14.3 verified"
+          if ($output -match [regex]::Escape($env:NEWER_VERSION)) {
+            Write-Host "✓ Global version $env:NEWER_VERSION verified"
           } else {
-            Write-Host "✗ Expected 1.14.3"
+            Write-Host "✗ Expected $env:NEWER_VERSION"
             exit 1
           }
 
@@ -127,24 +128,24 @@ jobs:
 
           Write-Host "=== Testing local version override ==="
 
-          # Set global to 1.14.3
-          mnenv global 1.14.3 --source gemfile
+          # Set global to the newer version
+          mnenv global $env:NEWER_VERSION --source gemfile
           $globalOutput = metanorma --version 2>&1
           Write-Host "Global version output: $globalOutput"
 
           # Create test directory and set local version
           New-Item -ItemType Directory -Path "C:\test-project" -Force | Out-Null
           Set-Location "C:\test-project"
-          mnenv local 1.13.9 --source gemfile
+          mnenv local $env:OLDER_VERSION --source gemfile
 
           # Verify local override works
           $localOutput = metanorma --version 2>&1
           Write-Host "Local version in C:\test-project: $localOutput"
 
-          if ($localOutput -match "1\.13\.9") {
-            Write-Host "✓ Local version 1.13.9 overrides global 1.14.3"
+          if ($localOutput -match [regex]::Escape($env:OLDER_VERSION)) {
+            Write-Host "✓ Local version $env:OLDER_VERSION overrides global $env:NEWER_VERSION"
           } else {
-            Write-Host "✗ Expected 1.13.9"
+            Write-Host "✗ Expected $env:OLDER_VERSION"
             exit 1
           }
 
@@ -153,10 +154,10 @@ jobs:
           $outsideOutput = metanorma --version 2>&1
           Write-Host "Version outside C:\test-project: $outsideOutput"
 
-          if ($outsideOutput -match "1\.14\.3") {
-            Write-Host "✓ Global version 1.14.3 restored outside project directory"
+          if ($outsideOutput -match [regex]::Escape($env:NEWER_VERSION)) {
+            Write-Host "✓ Global version $env:NEWER_VERSION restored outside project directory"
           } else {
-            Write-Host "✗ Expected 1.14.3"
+            Write-Host "✗ Expected $env:NEWER_VERSION"
             exit 1
           }
 
@@ -175,19 +176,19 @@ jobs:
           New-Item -ItemType Directory -Path "C:\precedence-test\subdir" -Force | Out-Null
 
           # Set global version
-          mnenv global 1.13.9 --source gemfile
+          mnenv global $env:OLDER_VERSION --source gemfile
           Set-Location "C:\precedence-test\subdir"
 
           $globalOutput = metanorma --version 2>&1
           Write-Host "With only global set: $globalOutput"
 
           # Set local version
-          mnenv local 1.14.3 --source gemfile
+          mnenv local $env:NEWER_VERSION --source gemfile
           $localOutput = metanorma --version 2>&1
           Write-Host "With local override: $localOutput"
 
           # Set environment variable
-          $env:METANORMA_VERSION = "1.13.9"
+          $env:METANORMA_VERSION = $env:OLDER_VERSION
           $env:METANORMA_SOURCE = "gemfile"
           $envOutput = metanorma --version 2>&1
           Write-Host "With METANORMA_VERSION set: $envOutput"
