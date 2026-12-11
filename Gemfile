@@ -4,7 +4,7 @@ source 'https://rubygems.org'
 
 gem 'activesupport'
 gem 'git'
-gem 'lutaml-model', '~> 0.7'
+gem "lutaml", "~> 0.12.0"
 gem 'lutaml-xsd', '~> 1.0'
 gem 'moxml'
 gem 'nokogiri'
