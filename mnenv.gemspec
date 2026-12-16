@@ -37,7 +37,7 @@ Gem::Specification.new do |spec|
   spec.add_dependency 'git'
   spec.add_dependency "lutaml", "~> 0.12.0"
   spec.add_dependency 'lutaml-xsd', '~> 1.0'
-  spec.add_dependency 'moxml'
+  spec.add_dependency 'moxml', '~> 0.6.55'
   spec.add_dependency 'nokogiri'
   spec.add_dependency 'octokit'
   spec.add_dependency 'paint'
